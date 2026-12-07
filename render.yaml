@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: infinite-engenharia-ia-whatsapp
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GRAPH_API_VERSION
+        value: v25.0
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        value: '1332473546618682'
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: ALLOWED_NUMBERS
+        sync: false
+      - key: PRIVACY_CONTACT_EMAIL
+        sync: false
